@@ -1,0 +1,6 @@
+superestrella-1m25.mp3  -> la que usa la página. Ya está recortada para empezar
+                           en el minuto 1:25 y se repite en bucle desde ahí.
+superestrella-original.webm -> tu archivo original completo (no se usa).
+
+Se recortó el archivo en vez de "saltar" al 1:25 porque Safari en iPhone
+suele ignorar ese salto y la tocaba desde el principio.

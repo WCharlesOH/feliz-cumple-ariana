@@ -1,0 +1,456 @@
+/* ============ Base ============ */
+:root {
+  --rosa: #ff5c8a;
+  --rosa-claro: #ffd1dc;
+  --coral: #ff8a5c;
+  --lila: #b07cff;
+  --crema: #fff7f0;
+  --tinta: #4a1030;
+  --sombra: 0 10px 30px rgba(120, 20, 60, .25);
+  --fuente-titulo: "Pacifico", "Brush Script MT", cursive;
+  --fuente: "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--rosa);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+[hidden] { display: none !important; }
+
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ============ Portada ============ */
+.portada {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,255,255,.35), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(176,124,255,.45), transparent 45%),
+    linear-gradient(160deg, #ff8fb1 0%, var(--rosa) 45%, var(--coral) 100%);
+  z-index: 20;
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.portada.saliendo {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.portada__corazones { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.portada__corazones span {
+  position: absolute;
+  bottom: -40px;
+  font-size: var(--t, 22px);
+  opacity: .7;
+  animation: subir var(--d, 9s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes subir {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .75; }
+  100% { transform: translate(var(--x, 20px), -115vh) rotate(25deg); opacity: 0; }
+}
+
+.portada__contenido { position: relative; max-width: 520px; }
+
+.portada__pre {
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(15px, 4.2vw, 19px);
+  letter-spacing: .02em;
+  opacity: .95;
+  margin-bottom: 10px;
+  animation: aparecer .8s ease both;
+}
+
+.portada__titulo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 36px; }
+
+.portada__feliz {
+  color: #fff;
+  font-family: var(--fuente);
+  font-weight: 700;
+  font-size: clamp(26px, 8vw, 44px);
+  text-shadow: 0 3px 0 rgba(160, 30, 80, .35);
+  animation: aparecer .8s .15s ease both;
+}
+
+.portada__nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(64px, 22vw, 120px);
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 4px 0 #e03a6c, 0 10px 30px rgba(120, 20, 60, .35);
+  animation: aparecer .9s .3s cubic-bezier(.2, 1.6, .4, 1) both, flotar 3.2s 1.2s ease-in-out infinite;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(18px) scale(.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-8px) rotate(2deg); }
+}
+
+.btn-abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 16px 38px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rosa);
+  font-family: var(--fuente);
+  font-weight: 700;
+  font-size: clamp(20px, 6vw, 26px);
+  box-shadow: 0 8px 0 #e03a6c, 0 16px 40px rgba(120, 20, 60, .35);
+  cursor: pointer;
+  animation: aparecer .8s .55s ease both, latido 1.3s 1.4s ease-in-out infinite;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+
+.btn-abrir:active { transform: translateY(6px) scale(.98); box-shadow: 0 2px 0 #e03a6c, 0 8px 20px rgba(120, 20, 60, .3); animation: none; }
+.btn-abrir:focus-visible { outline: 4px solid #fff; outline-offset: 6px; }
+.btn-abrir__icono { font-size: 1.2em; }
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.08); }
+  30%      { transform: scale(1); }
+  45%      { transform: scale(1.06); }
+}
+
+.portada__hint {
+  margin-top: 26px;
+  color: #fff;
+  font-size: 14px;
+  opacity: .85;
+  animation: aparecer .8s .8s ease both;
+}
+
+/* ============ Escena estilo edit ============ */
+.escena {
+  --beat: 545ms;
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #1a0610;
+  animation: entrar .5s ease both;
+}
+
+@keyframes entrar { from { opacity: 0; } to { opacity: 1; } }
+
+/* Fondo: foto a pantalla completa (dos capas para fundir entre fotos) */
+.fondo { position: absolute; inset: 0; z-index: 0; }
+
+.fondo__img {
+  position: absolute;
+  inset: -6%;
+  background: center / cover no-repeat;
+  opacity: 0;
+  transition: opacity .5s ease, filter .35s ease;
+  will-change: transform, opacity;
+}
+
+.fondo__img.activa { opacity: 1; }
+
+.fiesta .fondo__img { filter: blur(14px) brightness(.6) saturate(1.3); }
+
+/* Velo para que el texto siempre se lea */
+.velo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(20, 0, 10, .55) 0%, transparent 28%, transparent 70%, rgba(20, 0, 10, .55) 100%);
+}
+
+/* Fuego / llamas de amor (sube y baja con el beat) */
+.fuego {
+  position: absolute;
+  inset: -10% -10% 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 105%, #fff6b0 0%, #ffbf3a 25%, #ff5a1f 50%, transparent 75%),
+    radial-gradient(ellipse 35% 60% at 15% 100%, #ffd34d 0%, #ff6a00 40%, transparent 72%),
+    radial-gradient(ellipse 35% 60% at 85% 100%, #ffd34d 0%, #ff6a00 40%, transparent 72%),
+    radial-gradient(ellipse 45% 35% at 30% 10%, #ff9a2e 0%, transparent 70%),
+    radial-gradient(ellipse 45% 35% at 75% 8%, #ff7b1f 0%, transparent 70%);
+  animation: parpadeo .18s steps(2) infinite alternate;
+}
+
+.fuego--rosa {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 105%, #fff0f6 0%, #ff8ac0 25%, #ff2d7a 50%, transparent 75%),
+    radial-gradient(ellipse 35% 60% at 15% 100%, #ffc2e0 0%, #d62dff 40%, transparent 72%),
+    radial-gradient(ellipse 35% 60% at 85% 100%, #ffc2e0 0%, #d62dff 40%, transparent 72%),
+    radial-gradient(ellipse 45% 35% at 30% 10%, #ff5fa8 0%, transparent 70%),
+    radial-gradient(ellipse 45% 35% at 75% 8%, #b54dff 0%, transparent 70%);
+}
+
+@keyframes parpadeo {
+  from { transform: scale(1, 1) translateY(0); }
+  to   { transform: scale(1.04, 1.08) translateY(-1.5%); }
+}
+
+/* Contenido central */
+.contenido {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2svh, 22px);
+  padding: max(64px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+}
+
+/* Texto tipo TikTok */
+.caption {
+  position: absolute;
+  top: max(70px, calc(env(safe-area-inset-top) + 56px));
+  left: 18px;
+  right: 18px;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(18px, 5.4vw, 28px);
+  line-height: 1.25;
+  text-shadow:
+    -1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000,
+    0 4px 14px rgba(0, 0, 0, .5);
+  min-height: 1.3em;
+}
+
+.fiesta .caption {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(34px, 11vw, 64px);
+  line-height: 1.15;
+  text-shadow: 0 3px 0 #e03a6c, 0 0 24px rgba(255, 60, 130, .8), 0 6px 18px rgba(0, 0, 0, .5);
+  top: max(56px, calc(env(safe-area-inset-top) + 44px));
+}
+
+.caption .cursor {
+  display: inline-block;
+  width: .08em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: #fff;
+  animation: cursor .7s steps(1) infinite;
+}
+
+@keyframes cursor { 50% { opacity: 0; } }
+
+/* Mini fotos que bailan (como los gatitos pequeños del edit) */
+.bailarines {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  right: 0;
+  height: 130px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.6, .4, 1);
+  z-index: 5;
+}
+
+.fiesta .bailarines { opacity: 1; transform: none; }
+
+.bailarin {
+  position: absolute;
+  width: clamp(48px, 14vw, 88px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  animation: rebote calc(var(--beat) * 2) ease-in-out infinite;
+}
+
+.bailarin:nth-child(1) { left: 3%;  top: 0; }
+.bailarin:nth-child(2) { left: 13%; top: 58px; animation-delay: calc(var(--beat) * -1); }
+.bailarin:nth-child(3) { right: 13%; top: 58px; animation-delay: calc(var(--beat) * -1); }
+.bailarin:nth-child(4) { right: 3%; top: 0; }
+
+.bailarin img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@keyframes rebote {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  25%      { transform: translateY(-14px) rotate(0deg) scale(1.06); }
+  50%      { transform: translateY(0) rotate(10deg); }
+  75%      { transform: translateY(-14px) rotate(0deg) scale(1.06); }
+}
+
+/* Foto protagonista */
+.centro {
+  position: relative;
+  width: min(74vw, 400px);
+  aspect-ratio: 3 / 4;
+  max-height: 56svh;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 4px rgba(255, 92, 138, .5), 0 18px 50px rgba(0, 0, 0, .5);
+  opacity: 0;
+  transform: scale(.7) rotate(-4deg);
+  transition: opacity .2s ease, transform .4s cubic-bezier(.2, 1.6, .4, 1);
+  will-change: transform;
+}
+
+.fiesta .centro { opacity: 1; transform: none; }
+
+.centro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #ffd1dc;
+}
+
+/* Apodo */
+.apodo {
+  position: absolute;
+  bottom: max(46px, calc(env(safe-area-inset-bottom) + 30px));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: clamp(16px, 4.8vw, 24px);
+  color: var(--tinta);
+  background: #fff;
+  padding: 7px 18px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+  opacity: 0;
+}
+
+.fiesta .apodo { opacity: 1; }
+.apodo:empty { display: none; }
+
+/* Destellos */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  margin: -70vmax 0 0 -70vmax;
+  border-radius: 50%;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, #fff 0%, #ff7ad1 12%, #d42cff 26%, rgba(255, 40, 120, .6) 40%, transparent 62%);
+  mix-blend-mode: screen;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Botón de sonido */
+.btn-sonido {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  font-size: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  cursor: pointer;
+}
+
+.btn-sonido:active { transform: scale(.92); }
+
+/* Menos movimiento si el teléfono lo pide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ============ Fondo: foto desenfocada + degradado ============ */
+.fondo { background: linear-gradient(160deg, #ff7aa2, #b07cff 55%, #ff8a5c); }
+.fondo__img { filter: blur(16px) brightness(.62) saturate(1.3); }
+.fiesta .fondo__img { filter: blur(16px) brightness(.55) saturate(1.4); }
+
+/* La foto también se ve en la parte tranquila, con paneo lento */
+.calma .centro { opacity: 1; transform: rotate(-2deg); }
+
+/* ============ Gatitos bailando (PNG) ============ */
+.gato {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35));
+}
+
+/* Dos gatitos abajo, uno a cada lado de la foto */
+.gato--izq,
+.gato--der {
+  bottom: max(70px, calc(env(safe-area-inset-bottom) + 56px));
+  width: clamp(92px, 27vw, 170px);
+  transition: transform .35s cubic-bezier(.2, 1.6, .4, 1);
+}
+.gato--izq { left: 1%; }
+.gato--der { right: 1%; transform: scaleX(-1); }
+
+.calma .gato--izq { transform: translateY(18px) scale(.85); }
+.calma .gato--der { transform: translateY(18px) scale(.85) scaleX(-1); }
+
+/* Gato grande al centro en el "momento gatos" */
+.gato--grande {
+  left: 50%;
+  top: 52%;
+  width: min(66vw, 360px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.gato--grande.visible { opacity: 1; }
+
+/* Momento gatos: la foto se aparta */
+.fiesta .centro.oculto {
+  opacity: 0;
+  transform: scale(.55) rotate(8deg);
+}

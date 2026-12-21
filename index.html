@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff5c8a">
+  <title>Feliz Cumpleaños 💖</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+  <!-- Capa de confeti y corazones -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ===== PORTADA ===== -->
+  <section id="portada" class="portada">
+    <div class="portada__corazones" aria-hidden="true"></div>
+    <div class="portada__contenido">
+      <p class="portada__pre">Hoy es un día muy especial…</p>
+      <h1 class="portada__titulo">
+        <span class="portada__feliz">Feliz Cumpleaños</span>
+        <span class="portada__nombre" id="nombre">Ariana</span>
+      </h1>
+      <button id="btnAbrir" class="btn-abrir" type="button">
+        <span class="btn-abrir__icono" aria-hidden="true">💝</span>
+        <span id="btnTexto">Toca aquí</span>
+      </button>
+      <p class="portada__hint">sube el volumen 🔊</p>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCIA (estilo edit) ===== -->
+  <main id="escena" class="escena calma" hidden>
+    <div id="fondo" class="fondo" aria-hidden="true">
+      <div class="fondo__img" id="fondoA"></div>
+      <div class="fondo__img" id="fondoB"></div>
+    </div>
+    <div class="velo" aria-hidden="true"></div>
+    <div id="fuego" class="fuego" aria-hidden="true"></div>
+
+    <div class="contenido" id="contenido">
+      <p id="caption" class="caption" aria-live="polite"></p>
+
+      <div class="bailarines" aria-hidden="true">
+        <div class="bailarin"><img alt=""></div>
+        <div class="bailarin"><img alt=""></div>
+        <div class="bailarin bailarin--der"><img alt=""></div>
+        <div class="bailarin bailarin--der"><img alt=""></div>
+      </div>
+
+      <figure id="centro" class="centro">
+        <img id="centroImg" alt="Foto de nosotros">
+      </figure>
+
+      <p id="apodo" class="apodo"></p>
+    </div>
+
+    <!-- Gatitos bailando (PNG con fondo transparente, recortados del edit) -->
+    <canvas class="gato gato--izq" aria-hidden="true"></canvas>
+    <canvas class="gato gato--der" aria-hidden="true"></canvas>
+    <canvas class="gato gato--grande" id="gatoGrande" aria-hidden="true"></canvas>
+
+    <div id="burst" class="burst" aria-hidden="true"></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+  </main>
+
+  <!-- Control de música -->
+  <button id="btnSonido" class="btn-sonido" type="button" aria-label="Silenciar" hidden>🔊</button>
+
+  <audio id="musica" src="audio/superestrella-1m25.mp3" loop preload="auto" playsinline></audio>
+
+  <script src="js/config.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>
